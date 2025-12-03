@@ -1,4 +1,5 @@
-import 'package:abc_mobile/dashboard/dashboard.dart';
+import 'package:abc_mobile/login/auth_gate.dart';
+import 'package:abc_mobile/login/login.dart';
 import 'package:abc_mobile/objects/order.dart';
 import 'package:abc_mobile/order/detail.dart';
 import 'package:abc_mobile/order/order.dart';
@@ -22,9 +23,8 @@ class DriverApp extends StatelessWidget {
         primaryColor: const Color(0xff1B4DE4),
         scaffoldBackgroundColor: const Color(0xffF3F5F9),
       ),
-      // Named routes for easy navigation
       routes: {
-        '/': (context) => const DashboardPage(),
+        '/': (context) => const AuthGate(),
         OrdersPage.routeName: (context) => const OrdersPage(),
         WorkReportPage.routeName: (context) => const WorkReportPage(),
         ProfilePage.routeName: (context) => const ProfilePage(),
@@ -41,33 +41,3 @@ class DriverApp extends StatelessWidget {
     );
   }
 }
-
-/// Simple order model for UI demo
-
-// ---------------------------------------------------------------------------
-// REUSABLE APP DRAWER
-// ---------------------------------------------------------------------------
-
-
-
-// ---------------------------------------------------------------------------
-// DASHBOARD PAGE
-// ---------------------------------------------------------------------------
-
-// ---------------------------------------------------------------------------
-// ORDERS LIST PAGE
-// ---------------------------------------------------------------------------
-
-// ---------------------------------------------------------------------------
-// ORDER DETAILS PAGE
-// ---------------------------------------------------------------------------
-
-// ---------------------------------------------------------------------------
-// WORK REPORT PAGE (total work time + distance UI)
-// ---------------------------------------------------------------------------
-
-
-// ---------------------------------------------------------------------------
-// PROFILE PAGE
-// ---------------------------------------------------------------------------
-

@@ -2,6 +2,8 @@ import 'package:abc_mobile/drawer.dart';
 import 'package:abc_mobile/order/order.dart';
 import 'package:abc_mobile/profile/profile.dart';
 import 'package:abc_mobile/report/report.dart';
+import 'package:abc_mobile/service/auth.dart';
+import 'package:abc_mobile/subwidgets/avatar.dart';
 import 'package:flutter/material.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -47,11 +49,7 @@ class DashboardPage extends StatelessWidget {
                       onPressed: () => Scaffold.of(context).openDrawer(),
                     ),
                   ),
-                  const CircleAvatar(
-                    radius: 22,
-                    backgroundColor: Colors.white,
-                    child: Icon(Icons.person, color: Colors.black),
-                  ),
+                  UserAvatar(author: auth().response!.user!, size: 20),
                 ],
               ),
               const SizedBox(height: 20),
@@ -124,6 +122,13 @@ class DashboardPage extends StatelessWidget {
         mainAxisSpacing: 18,
         children: [
           _menuCard(
+            icon: Icons.add_location_alt_outlined,
+            title: "Claim New Order",
+            onTap: () {
+              Navigator.pushNamed(context, ProfilePage.routeName);
+            },
+          ),
+          _menuCard(
             icon: Icons.list_alt_outlined,
             title: "My Orders",
             onTap: () {
@@ -147,13 +152,6 @@ class DashboardPage extends StatelessWidget {
                   content: Text("Current trip screen coming soon"),
                 ),
               );
-            },
-          ),
-          _menuCard(
-            icon: Icons.person_outline,
-            title: "Profile",
-            onTap: () {
-              Navigator.pushNamed(context, ProfilePage.routeName);
             },
           ),
         ],

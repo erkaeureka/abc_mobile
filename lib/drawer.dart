@@ -1,6 +1,8 @@
 import 'package:abc_mobile/order/order.dart';
 import 'package:abc_mobile/profile/profile.dart';
 import 'package:abc_mobile/report/report.dart';
+import 'package:abc_mobile/service/auth.dart';
+import 'package:abc_mobile/subwidgets/avatar.dart';
 import 'package:flutter/material.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -13,7 +15,7 @@ class AppDrawer extends StatelessWidget {
       child: ListView(
         padding: EdgeInsets.zero,
         children: [
-          const UserAccountsDrawerHeader(
+          UserAccountsDrawerHeader(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [Color(0xff1B4DE4), Color(0xff062280)],
@@ -21,13 +23,15 @@ class AppDrawer extends StatelessWidget {
                 end: Alignment.bottomCenter,
               ),
             ),
-            accountName: Text('John Driver'),
-            accountEmail: Text('driver@example.com'),
-            currentAccountPicture: CircleAvatar(
-              backgroundColor: Colors.white,
-              child: Icon(Icons.person, size: 32, color: Colors.black),
+            accountName: Text(auth().response!.user!.username!),
+            accountEmail: Text(auth().response!.user!.email!),
+            currentAccountPicture: UserAvatar(
+              author: auth().response!.user!,
+              size: 32,
             ),
           ),
+
+          // Main navigation items
           _drawerItem(
             context,
             icon: Icons.dashboard_outlined,
@@ -52,6 +56,23 @@ class AppDrawer extends StatelessWidget {
             title: 'Profile',
             route: ProfilePage.routeName,
           ),
+
+          const SizedBox(height: 10),
+
+          const Divider(height: 1, thickness: 1),
+
+          ListTile(
+            leading: const Icon(Icons.logout, color: Colors.red),
+            title: const Text(
+              "Sign Out",
+              style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600),
+            ),
+            onTap: () {
+              Navigator.pop(context);
+              auth().signOut();
+              Navigator.pushNamedAndRemoveUntil(context, '/', (route) => false);
+            },
+          ),
         ],
       ),
     );
@@ -75,7 +96,7 @@ class AppDrawer extends StatelessWidget {
       ),
       selected: selected,
       onTap: () {
-        Navigator.pop(context); // close drawer
+        Navigator.pop(context);
         if (!selected) {
           Navigator.pushReplacementNamed(context, route);
         }
